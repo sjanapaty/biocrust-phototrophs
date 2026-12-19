@@ -1,0 +1,10 @@
+*.tif
+*.tiff
+*.nc
+data/
+.venv/
+__pycache__/
+.DS_Store
+Rplots.pdf
+results/
+logs/
