@@ -1,13 +1,6 @@
 Code and data for *A C-N-Water Model Predicts the Global Distribution of Biocrust Phototrophs*.
 
-## Requirements
-
-- Python 3 with numpy, scipy, pandas, rasterio, shapely
-- R with ggplot2, cowplot, patchwork, deSolve, sf, rnaturalearth, terra
-
-## Redrawing the figures
-
-All the phase tables the paper uses are in `phase_tables/`, so the figures can be redrawn without running any simulations. 
+To redraw the figures, see the files below:
 
 | Figure | Command | Inputs |
 |---|---|---|
@@ -24,21 +17,17 @@ Use `run_all.sh` to rerun the simulations behind each table:
 ./run_all.sh I0p001 slurm       # or as a Slurm array job, then: ./run_all.sh I0p001 merge
 ```
 
-The model itself is in `succession_phase_diagram_row1.py`, `succession_phase_diagram_row2.py` and `tau_lib.py`, with parameters in `r_params.py`. `run_phase_diagram.py` runs a table and `merge_phase_diagram.py` merges the components.
+The model code is in `succession_phase_diagram_row1.py`, `succession_phase_diagram_row2.py` and `tau_lib.py`. Parameters are in `r_params.py`.
 
-## Climate data and maps
+The climate inputs into the map are `era5_wetdays_wb2.py` and `make_wetdays_year.R` for wet days per year from ERA5 (1995–2014); make_future_climate.py` and `nex_wetdays.py` for SSP2-4.5 climate; `extract_site_climate.py`, which contains the climate data from the field sites; and `evap_rate_0p25deg.tif` for the evaporation-rate map. Other files necessary to assemble the global map are:
 
-These scripts replicate the climate inputs:
+- `make_land_maps_0p25deg.R`
+- `make_land_maps_1deg.R`
+- `global_grid_points_1deg.csv`
+- `map_edges.py` and `map_edge_points.csv`
+- `global_map_lookup.py`
+- `make_global_map_biomes.py`
 
-- `era5_wetdays_wb2.py`, `make_wetdays_year.R`: wet days per year from ERA5, 1995–2014
-- `make_land_maps_0p25deg.R`, `make_land_maps_1deg.R`: land-masked 0.25° and 1° maps, and `global_grid_points_1deg.csv`
-- `make_future_climate.py`, `nex_wetdays.py`: SSP2-4.5 climate, giving `global_grid_points_1deg_ssp245.csv`
-- `map_edges.py`: map cells outside the phase-table grid (`map_edge_points.csv`) and the points used for the rainfall check (`precip_check_indices.txt`)
-- `global_map_lookup.py`: matches each map cell to the phase tables
-- `make_global_map_biomes.py`: assigns a biome to each cell
-- `extract_site_climate.py`: climate at the field sites (`site_climate.csv`)
-
-`evap_rate_0p25deg.tif` is the evaporation-rate map.
 
 ## License
 
